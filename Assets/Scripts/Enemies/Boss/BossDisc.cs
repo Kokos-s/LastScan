@@ -8,14 +8,14 @@ public class BossDisc : MonoBehaviour
 
     public static readonly List<BossDisc> All = new List<BossDisc>();
 
-    [SerializeField] private int maxThrows = 2;
-    [SerializeField] private float damage = 1f;
-    [SerializeField] private float playerThrowDamage = 4f;
-    [SerializeField] private float speed = 18f;
-    [SerializeField] private int maxBounces = 6;
-    [SerializeField] private float lifetime = 10f;
-    [SerializeField] private float spinSpeed = 1200f;
-    [SerializeField] private float spinDirection = 1f;
+    private int maxThrows = 2;
+    [SerializeField] private float damage = 1f;            
+    [SerializeField] private float playerThrowDamage = 4f; 
+    private float speed = 36f;
+    private int maxBounces = 6;
+    private float lifetime = 10f;
+    private float spinSpeed = 1200f;
+    private float spinDirection = 1f;
     [SerializeField] private Vector3 spinAxis = Vector3.right;
     [SerializeField] private Transform visual;
     [SerializeField] private Vector3 heldEulerAngles = new Vector3(0f, 90f, 0f);
@@ -101,6 +101,7 @@ public class BossDisc : MonoBehaviour
         transform.SetParent(null);
         gameObject.layer = byPlayer ? LayerMask.NameToLayer("PlayerProjectile") : homeLayer;
 
+        
         var targetObj = GameObject.FindGameObjectWithTag(byPlayer ? "Boss" : "Player");
         if (targetObj != null)
         {
@@ -183,22 +184,26 @@ public class BossDisc : MonoBehaviour
         if (State != DiscState.Flying) return;
 
         bool hitBoss = collision.collider.GetComponentInParent<BossController>() != null;
+        bool hitEnemy = collision.collider.GetComponentInParent<KamikazeEnemy>() != null;
 
         if (thrownByPlayer)
         {
-            if (hitBoss)
+            if (hitBoss || hitEnemy)
             {
-                var boss = collision.collider.GetComponentInParent<IDamageable>();
-                if (boss != null && Time.time >= nextHitTime)
+                var victim = collision.collider.GetComponentInParent<IDamageable>();
+                if (victim != null && Time.time >= nextHitTime)
                 {
-                    boss.TakeDamage(playerThrowDamage);
+                    victim.TakeDamage(playerThrowDamage);
                     nextHitTime = Time.time + 0.5f;
 
-                    var fb = collision.collider.GetComponentInParent<BossHitFeedback>();
-                    if (fb != null)
+                    if (hitBoss)
                     {
-                        ContactPoint c = collision.GetContact(0);
-                        fb.Play(c.point, c.normal);
+                        var fb = collision.collider.GetComponentInParent<BossHitFeedback>();
+                        if (fb != null)
+                        {
+                            ContactPoint c = collision.GetContact(0);
+                            fb.Play(c.point, c.normal);
+                        }
                     }
                 }
                 return;
@@ -206,7 +211,7 @@ public class BossDisc : MonoBehaviour
         }
         else
         {
-            if (hitBoss) return;
+            if (hitBoss || hitEnemy) return;
 
             var target = collision.collider.GetComponentInParent<IDamageable>();
             if (target != null)

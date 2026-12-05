@@ -7,16 +7,15 @@ public class RockProjectile : MonoBehaviour
 {
     public static readonly List<RockProjectile> All = new List<RockProjectile>();
 
-    [SerializeField] private float impactDamage = 2f;        // урон ровера от камня босса
-    [SerializeField] private float playerThrowDamage = 3f;   // урон боссу от предмета, брошенного ровером
-    [SerializeField] private float ignoreOwnerTime = 0.5f;
-    [SerializeField] private bool bossCanTake = true;        // false = только игрок (части остова ровера)
-
-    [Header("Одноразовый камень")]
-    [SerializeField] private float breakDelay = 0.05f;
+    [SerializeField] private float impactDamage = 2f;        
+    [SerializeField] private float playerThrowDamage = 3f;   
+    private float ignoreOwnerTime = 0.5f;
+    private bool bossCanTake = true;      
+        
+    private float breakDelay = 0.05f;
     [SerializeField] private ParticleSystem breakFx;
-    [SerializeField] private float breakFxScale = 4f;
-    [SerializeField] private float maxFlightTime = 8f;
+    private float breakFxScale = 4f;
+    private float maxFlightTime = 8f;
 
     private Rigidbody rb;
     private Collider[] cols;
@@ -26,7 +25,6 @@ public class RockProjectile : MonoBehaviour
     private bool consumed;
     private float launchTime;
 
-    // части, скреплённые шарнирами с этой (остальной остов)
     private readonly List<Collider> attachedCols = new List<Collider>();
 
     public bool IsAvailableToPlayer => !held && !armed && !consumed && !rb.isKinematic;
@@ -39,7 +37,6 @@ public class RockProjectile : MonoBehaviour
         cols = GetComponentsInChildren<Collider>(true);
     }
 
-    // Вызывается для частей остова: босс их не берёт, игрок берёт
     public void MarkPlayerOnly()
     {
         bossCanTake = false;
@@ -73,7 +70,6 @@ public class RockProjectile : MonoBehaviour
             if (c != null) c.enabled = value;
     }
 
-    // Все тела, связанные с этим цепочкой шарниров (остальной остов)
     private void CollectAttachedColliders()
     {
         attachedCols.Clear();
@@ -105,8 +101,6 @@ public class RockProjectile : MonoBehaviour
         }
     }
 
-    // Убираем шарниры, которые ссылаются на это тело: иначе после его исчезновения
-    // Unity привяжет соседей к точке в мире и они зависнут в воздухе
     private void ReleaseJointsToMe()
     {
         foreach (var j in FindObjectsByType<Joint>(FindObjectsSortMode.None))
@@ -140,7 +134,6 @@ public class RockProjectile : MonoBehaviour
         held = true;
         armed = false;
 
-        // шарниры остаются: остальной остов висит на подобранной части
         CollectAttachedColliders();
         IgnoreAttachedWithPlayer(true);
 
@@ -218,8 +211,10 @@ public class RockProjectile : MonoBehaviour
         if (!armed || consumed) return;
 
         bool hitBoss = collision.collider.GetComponentInParent<BossController>() != null;
+        bool hitEnemy = collision.collider.GetComponentInParent<KamikazeEnemy>() != null;
 
-        if (!thrownByPlayer && hitBoss) return;
+        
+        if (!thrownByPlayer && (hitBoss || hitEnemy)) return;
 
         if (collision.collider.GetComponentInParent<DestructibleColumn>() != null)
         {
@@ -229,16 +224,19 @@ public class RockProjectile : MonoBehaviour
 
         if (thrownByPlayer)
         {
-            if (hitBoss)
+            if (hitBoss || hitEnemy)
             {
-                var boss = collision.collider.GetComponentInParent<IDamageable>();
-                if (boss != null) boss.TakeDamage(playerThrowDamage);
+                var victim = collision.collider.GetComponentInParent<IDamageable>();
+                if (victim != null) victim.TakeDamage(playerThrowDamage);
 
-                var fb = collision.collider.GetComponentInParent<BossHitFeedback>();
-                if (fb != null)
+                if (hitBoss)
                 {
-                    ContactPoint c = collision.GetContact(0);
-                    fb.Play(c.point, c.normal);
+                    var fb = collision.collider.GetComponentInParent<BossHitFeedback>();
+                    if (fb != null)
+                    {
+                        ContactPoint c = collision.GetContact(0);
+                        fb.Play(c.point, c.normal);
+                    }
                 }
             }
         }

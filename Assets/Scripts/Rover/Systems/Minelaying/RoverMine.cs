@@ -8,11 +8,42 @@ public class RoverMine : MonoBehaviour
     [SerializeField] private float blastRadius = 3f;
     [SerializeField] private int damage = 1;
     [SerializeField] private GameObject explosionEffect;
+    [SerializeField] private AudioClip tickSound;
+    [SerializeField] private AudioClip explosionSound;
+
+    [SerializeField] private GameObject armedLight;
 
     private IEnumerator Start()
     {
+        StartCoroutine(BlinkAndTick());
+
         yield return new WaitForSeconds(fuseSeconds);
         Explode();
+    }
+
+    private IEnumerator BlinkAndTick()
+    {
+        AudioSource speaker = gameObject.AddComponent<AudioSource>();
+        float explosionTime = Time.time + fuseSeconds;
+
+        while (Time.time < explosionTime)
+        {
+            if (armedLight != null)
+                armedLight.SetActive(true);
+
+            if (tickSound != null)
+                speaker.PlayOneShot(tickSound, 0.5f);
+
+            yield return new WaitForSeconds(0.14f);
+
+            if (armedLight != null)
+                armedLight.SetActive(false);
+
+            if (explosionTime - Time.time <= 1.5f)
+                yield return new WaitForSeconds(0.11f);
+            else
+                yield return new WaitForSeconds(0.86f);
+        }
     }
 
     private void Explode()
@@ -36,6 +67,15 @@ public class RoverMine : MonoBehaviour
 
         if (explosionEffect != null)
             Instantiate(explosionEffect, transform.position, Quaternion.identity);
+
+        if (explosionSound != null)
+        {
+            GameObject soundObject = new GameObject("Mine Explosion Sound");
+            AudioSource speaker = soundObject.AddComponent<AudioSource>();
+            speaker.clip = explosionSound;
+            speaker.Play();
+            Destroy(soundObject, explosionSound.length + 0.1f);
+        }
 
         Destroy(gameObject);
     }

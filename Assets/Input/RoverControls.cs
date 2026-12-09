@@ -145,6 +145,15 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PlaceMine"",
+                    ""type"": ""Button"",
+                    ""id"": ""fe0c0b43-b7f4-49dc-8fd8-d9f47d3e44aa"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -257,6 +266,17 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
                     ""action"": ""Boost"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e4e570e7-8f55-44cf-810e-01ac594339ba"",
+                    ""path"": ""<Keyboard>/m"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PlaceMine"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -319,6 +339,7 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
         m_Rover_Recover = m_Rover.FindAction("Recover", throwIfNotFound: true);
         m_Rover_Unload = m_Rover.FindAction("Unload", throwIfNotFound: true);
         m_Rover_Boost = m_Rover.FindAction("Boost", throwIfNotFound: true);
+        m_Rover_PlaceMine = m_Rover.FindAction("PlaceMine", throwIfNotFound: true);
         // Camera
         m_Camera = asset.FindActionMap("Camera", throwIfNotFound: true);
         m_Camera_Look = m_Camera.FindAction("Look", throwIfNotFound: true);
@@ -410,6 +431,7 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Rover_Recover;
     private readonly InputAction m_Rover_Unload;
     private readonly InputAction m_Rover_Boost;
+    private readonly InputAction m_Rover_PlaceMine;
     /// <summary>
     /// Provides access to input actions defined in input action map "Rover".
     /// </summary>
@@ -445,6 +467,10 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Rover/Boost".
         /// </summary>
         public InputAction @Boost => m_Wrapper.m_Rover_Boost;
+        /// <summary>
+        /// Provides access to the underlying input action "Rover/PlaceMine".
+        /// </summary>
+        public InputAction @PlaceMine => m_Wrapper.m_Rover_PlaceMine;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -489,6 +515,9 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
             @Boost.started += instance.OnBoost;
             @Boost.performed += instance.OnBoost;
             @Boost.canceled += instance.OnBoost;
+            @PlaceMine.started += instance.OnPlaceMine;
+            @PlaceMine.performed += instance.OnPlaceMine;
+            @PlaceMine.canceled += instance.OnPlaceMine;
         }
 
         /// <summary>
@@ -518,6 +547,9 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
             @Boost.started -= instance.OnBoost;
             @Boost.performed -= instance.OnBoost;
             @Boost.canceled -= instance.OnBoost;
+            @PlaceMine.started -= instance.OnPlaceMine;
+            @PlaceMine.performed -= instance.OnPlaceMine;
+            @PlaceMine.canceled -= instance.OnPlaceMine;
         }
 
         /// <summary>
@@ -707,6 +739,13 @@ public partial class @RoverControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBoost(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PlaceMine" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPlaceMine(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Camera" which allows adding and removing callbacks.

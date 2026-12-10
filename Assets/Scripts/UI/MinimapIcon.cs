@@ -7,6 +7,9 @@ public class MinimapIcon : MonoBehaviour
 
     private void LateUpdate()
     {
-        transform.rotation = minimapCamera.rotation;
+        if (RoverFullMap.ActiveMapCamera != null)
+            transform.rotation = RoverFullMap.ActiveMapCamera.rotation;
+        else
+            transform.rotation = minimapCamera.rotation;
     }
 }

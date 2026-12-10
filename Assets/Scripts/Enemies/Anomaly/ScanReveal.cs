@@ -6,11 +6,12 @@ public class ScanReveal : MonoBehaviour
     [SerializeField] private float revealDuration = 15f;
 
     private float revealTimer;
+    private bool fullMapOpen;
 
     private void OnEnable()
     {
         revealTimer = 0f;
-        radarMarker.SetActive(false);
+        radarMarker.SetActive(fullMapOpen);
     }
 
     private void OnDisable()
@@ -26,7 +27,7 @@ public class ScanReveal : MonoBehaviour
 
         revealTimer -= Time.deltaTime;
 
-        if (revealTimer <= 0f)
+        if (revealTimer <= 0f && !fullMapOpen)
             radarMarker.SetActive(false);
     }
 
@@ -37,5 +38,13 @@ public class ScanReveal : MonoBehaviour
 
         radarMarker.SetActive(true);
         revealTimer = revealDuration;
+    }
+
+    public void SetFullMapOpen(bool open)
+    {
+        fullMapOpen = open;
+
+        if (isActiveAndEnabled)
+            radarMarker.SetActive(fullMapOpen || revealTimer > 0f);
     }
 }

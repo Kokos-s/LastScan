@@ -11327,6 +11327,7 @@ GameObject:
   - component: {fileID: 741042064}
   - component: {fileID: 741042063}
   - component: {fileID: 741042068}
+  - component: {fileID: 741042069}
   m_Layer: 0
   m_Name: FullScreenPowerUp
   m_TagString: Untagged
@@ -11392,7 +11393,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 88f16530ef332694a8dcc66f7c52cfee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11452,6 +11453,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radarMarker: {fileID: 2112222996}
   revealDuration: 10
+--- !u!114 &741042069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 741042062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d50680522f8cd34baa463400561c40f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bobHeight: 0.4
+  bobSpeed: 3
 --- !u!114 &741922164 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4566174515717260263, guid: 417139002270413498e6c4fc9ce5d311, type: 3}

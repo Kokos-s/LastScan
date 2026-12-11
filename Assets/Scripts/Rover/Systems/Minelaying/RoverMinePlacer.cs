@@ -8,12 +8,15 @@ public class RoverMinePlacer : MonoBehaviour
     [SerializeField] private int minesLeft = 3;
     [SerializeField] private bool requireCrystal = true;
     [SerializeField] private float placementRange = 3f;
+    [SerializeField] private GameObject blastMiningHint;
 
     private RoverControls controls;
+    private bool firstMinePlaced;
 
     private void Awake()
     {
         controls = new RoverControls();
+        SetHintVisible(false);
     }
 
     private void OnEnable()
@@ -24,6 +27,7 @@ public class RoverMinePlacer : MonoBehaviour
     private void OnDisable()
     {
         controls.Rover.Disable();
+        SetHintVisible(false);
     }
 
     private void OnDestroy()
@@ -33,18 +37,39 @@ public class RoverMinePlacer : MonoBehaviour
 
     private void Update()
     {
-        if (controls.Rover.PlaceMine.WasPressedThisFrame())
-            TryPlaceMine();
-    }
-
-    private void TryPlaceMine()
-    {
-        if (Time.timeScale == 0f || roverHealth.IsDead || minesLeft <= 0)
+        if (Time.timeScale == 0f)
             return;
 
+        if (roverHealth.IsDead || minesLeft <= 0)
+        {
+            SetHintVisible(false);
+            return;
+        }
+
+        bool mineButtonPressed = controls.Rover.PlaceMine.WasPressedThisFrame();
+
+        if (firstMinePlaced && !mineButtonPressed)
+            return;
+
+        CrystalMineSpot crystal = FindNearestCrystal();
+
+        if (!firstMinePlaced)
+            SetHintVisible(crystal != null);
+
+        if (mineButtonPressed)
+            TryPlaceMine(crystal);
+    }
+
+    private void SetHintVisible(bool visible)
+    {
+        if (blastMiningHint != null && blastMiningHint.activeSelf != visible)
+            blastMiningHint.SetActive(visible);
+    }
+
+    private void TryPlaceMine(CrystalMineSpot crystal)
+    {
         if (requireCrystal)
         {
-            CrystalMineSpot crystal = FindNearestCrystal();
             if (crystal == null)
                 return;
 
@@ -56,6 +81,8 @@ public class RoverMinePlacer : MonoBehaviour
         }
 
         minesLeft--;
+        firstMinePlaced = true;
+        SetHintVisible(false);
     }
 
     private CrystalMineSpot FindNearestCrystal()
@@ -63,15 +90,18 @@ public class RoverMinePlacer : MonoBehaviour
         CrystalMineSpot nearest = null;
         float nearestDistance = placementRange;
         Vector3 origin = dropPoint.position;
+
         Collider[] hits = Physics.OverlapSphere(origin, placementRange, Physics.AllLayers, QueryTriggerInteraction.Collide);
 
         foreach (Collider hit in hits)
         {
             CrystalMineSpot spot = hit.GetComponentInParent<CrystalMineSpot>();
+
             if (spot == null || spot.HasMine())
                 continue;
 
             float distance = Vector3.Distance(origin, spot.GetMinePosition());
+
             if (distance <= nearestDistance)
             {
                 nearest = spot;

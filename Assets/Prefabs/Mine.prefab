@@ -124,7 +124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fuseSeconds: 5
   blastRadius: 13
-  damage: 1
+  damage: 3
   explosionEffect: {fileID: 1965107735525086153, guid: d66b292fd8fbe2d478f0973b4bcd69da, type: 3}
   tickSound: {fileID: 8300000, guid: d238de2c30c92144e8ef34951c4f951e, type: 3}
   explosionSound: {fileID: 8300000, guid: b2bcca89c1f142748af94d803642a01b, type: 3}

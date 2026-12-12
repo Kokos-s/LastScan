@@ -13,18 +13,16 @@ public class RoverRespawn : MonoBehaviour
     [SerializeField] private WorldSwitcher worldSwitcher;
     [SerializeField] private BossArenaController bossArenaController;
 
-
-    [SerializeField] private float mainPartMass = 400f;           
-    [SerializeField] private float mainPartLinearDamping = 3f;    
+    [SerializeField] private float mainPartMass = 400f;
+    [SerializeField] private float mainPartLinearDamping = 3f;
     [SerializeField] private float mainPartAngularDamping = 10f;
-    [SerializeField] private bool mainPartKeepUpright = true;     
-    [SerializeField] private float mainPartFriction = 1f;         
-    [SerializeField, Range(0.05f, 1f)] private float bossSlowFactor = 0.3f; 
+    [SerializeField] private bool mainPartKeepUpright = true;
+    [SerializeField] private float mainPartFriction = 1f;
+    [SerializeField, Range(0.05f, 1f)] private float bossSlowFactor = 0.3f;
     [SerializeField] private bool dropMainPartToGround = true;
     [SerializeField] private bool addNavObstacle = true;
-    [SerializeField] private string mainPartLayer = "Columns";    
+    [SerializeField] private string mainPartLayer = "Columns";
 
-    
     [SerializeField] private bool decorIgnoresRover = true;
 
     private Rigidbody roverBody;
@@ -77,15 +75,20 @@ public class RoverRespawn : MonoBehaviour
         Transform point = spawnPoint;
         Transform worldRoot = null;
 
+        if (worldSwitcher != null)
+            worldRoot = worldSwitcher.CurrentWorldRoot;
+
         BossArenaController arena = GetBossArenaController();
 
         if (arena != null &&
             arena.IsArenaLocked &&
             arena.ArenaRespawnPoint != null)
-        {
+        {            
             point = arena.ArenaRespawnPoint;
         }
-        else if (worldSwitcher.CaveSpawn != null)
+        else if (worldSwitcher != null &&
+                 worldSwitcher.InCave &&
+                 worldSwitcher.CaveSpawn != null)
         {
             point = worldSwitcher.CaveSpawn;
         }
@@ -99,21 +102,18 @@ public class RoverRespawn : MonoBehaviour
 
         GameObject wreck = Instantiate(wreckPrefab, wreckPosition, wreckRotation, worldRoot);
 
-        
         foreach (var part in wreck.GetComponentsInChildren<RockProjectile>(true))
             part.MarkPlayerOnly();
 
         WreckOre wreckOre = wreck.GetComponentInChildren<WreckOre>();
         wreckOre.SetOre(lostOre);
 
-        
         Rigidbody mainRb = wreckOre.GetComponentInParent<Rigidbody>();
         if (mainRb == null) mainRb = wreckOre.GetComponentInChildren<Rigidbody>();
 
         Rigidbody[] pieces = wreck.GetComponentsInChildren<Rigidbody>();
         foreach (Rigidbody piece in pieces)
         {
-            
             if (piece == mainRb) continue;
 
             Vector3 offset = piece.worldCenterOfMass - roverCenter;
@@ -127,12 +127,10 @@ public class RoverRespawn : MonoBehaviour
         SetupDecor(wreck, mainRb);
     }
 
-    
     private void SetupMainPart(Rigidbody mainRb)
     {
         if (mainRb == null) return;
 
-        
         mainRb.isKinematic = false;
         mainRb.linearVelocity = Vector3.zero;
         mainRb.angularVelocity = Vector3.zero;
@@ -145,7 +143,6 @@ public class RoverRespawn : MonoBehaviour
         if (mainPartKeepUpright)
             mainRb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
-        
         if (!string.IsNullOrEmpty(mainPartLayer))
         {
             int layer = LayerMask.NameToLayer(mainPartLayer);
@@ -156,7 +153,6 @@ public class RoverRespawn : MonoBehaviour
             }
         }
 
-        
         var mat = new PhysicsMaterial("HeavyWreck")
         {
             dynamicFriction = mainPartFriction,
@@ -171,7 +167,6 @@ public class RoverRespawn : MonoBehaviour
         Collider mainCol = mainRb.GetComponentInChildren<Collider>();
         if (mainCol == null) return;
 
-        
         if (dropMainPartToGround)
         {
             Bounds b = mainCol.bounds;
@@ -184,7 +179,6 @@ public class RoverRespawn : MonoBehaviour
             }
         }
 
-        
         if (addNavObstacle && mainRb.GetComponent<NavMeshObstacle>() == null)
         {
             Bounds b = mainCol.bounds;
@@ -202,13 +196,11 @@ public class RoverRespawn : MonoBehaviour
             obs.carveOnlyStationary = true;
         }
 
-        
         var heavy = mainRb.GetComponent<HeavyWreckPart>();
         if (heavy == null) heavy = mainRb.gameObject.AddComponent<HeavyWreckPart>();
         heavy.SetSlowFactor(bossSlowFactor);
     }
 
-    
     private void SetupDecor(GameObject wreck, Rigidbody mainRb)
     {
         if (!decorIgnoresRover) return;

@@ -11,8 +11,9 @@ public class RoverRespawn : MonoBehaviour
     [SerializeField] private float respawnDelay = 5f;
     [SerializeField] private GameObject wreckPrefab;
     [SerializeField] private WorldSwitcher worldSwitcher;
+    [SerializeField] private BossArenaController bossArenaController;
 
-    
+
     [SerializeField] private float mainPartMass = 400f;           
     [SerializeField] private float mainPartLinearDamping = 3f;    
     [SerializeField] private float mainPartAngularDamping = 10f;
@@ -75,11 +76,18 @@ public class RoverRespawn : MonoBehaviour
 
         Transform point = spawnPoint;
         Transform worldRoot = null;
-        if (worldSwitcher != null)
+
+        BossArenaController arena = GetBossArenaController();
+
+        if (arena != null &&
+            arena.IsArenaLocked &&
+            arena.ArenaRespawnPoint != null)
         {
-            worldRoot = worldSwitcher.CurrentWorldRoot;
-            if (worldSwitcher.InCave && worldSwitcher.CaveSpawn != null)
-                point = worldSwitcher.CaveSpawn;
+            point = arena.ArenaRespawnPoint;
+        }
+        else if (worldSwitcher.CaveSpawn != null)
+        {
+            point = worldSwitcher.CaveSpawn;
         }
 
         roverBody.position = point.position;
@@ -223,5 +231,14 @@ public class RoverRespawn : MonoBehaviour
             foreach (var rc in roverCols)
                 Physics.IgnoreCollision(c, rc, true);
         }
+    }
+
+    private BossArenaController GetBossArenaController()
+    {
+        if (bossArenaController != null)
+            return bossArenaController;
+
+        bossArenaController = FindFirstObjectByType<BossArenaController>();
+        return bossArenaController;
     }
 }

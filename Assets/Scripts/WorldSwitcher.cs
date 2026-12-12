@@ -13,8 +13,9 @@ public class WorldSwitcher : MonoBehaviour
     [SerializeField] private string caveSceneName = "Boss_Cave";
     [SerializeField] private string caveRootName = "CaveWorld";
     [SerializeField] private string caveSpawnName = "CaveSpawnPoint";
+    [SerializeField] private CaveIntroPanel caveIntroPanel;
 
-    
+
     [SerializeField] private CanvasGroup fadeGroup;
     [SerializeField] private float fadeTime = 0.4f;
 
@@ -87,6 +88,13 @@ public class WorldSwitcher : MonoBehaviour
 
         inCave = true;
         yield return Fade(0f);
+        yield return new WaitForSeconds(2f);
+
+        if (caveIntroPanel != null)
+        {
+            caveIntroPanel.ShowIntro();
+        }
+
         busy = false;
     }
 

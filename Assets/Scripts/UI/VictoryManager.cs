@@ -20,6 +20,7 @@ public class VictoryManager : MonoBehaviour
 
     [SerializeField] private VictorySlide[] slides;
     [SerializeField] private string menuSceneName = "MainMenu";
+    [SerializeField] private CaveMissionProgress caveMissionProgress;
 
     [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private GameObject descriptionBackground;
@@ -195,10 +196,7 @@ public class VictoryManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
     }
 
-    private IEnumerator FadeImage(
-        CanvasGroup group,
-        float startAlpha,
-        float endAlpha)
+    private IEnumerator FadeImage(CanvasGroup group,float startAlpha,float endAlpha)
     {
         float elapsed = 0f;
 
@@ -228,6 +226,27 @@ public class VictoryManager : MonoBehaviour
         AudioListener.pause = false;
 
         UnityEngine.SceneManagement.SceneManager.LoadScene(menuSceneName);
+    }
+    private void OnEnable()
+    {
+        if (caveMissionProgress != null)
+            caveMissionProgress.OnProgressChanged += CheckVictoryConditions;
+        
+    }
+    private void OnDisable()
+    {
+        if (caveMissionProgress != null)
+            caveMissionProgress.OnProgressChanged -= CheckVictoryConditions;
+    }
+    private void CheckVictoryConditions()
+    {
+        if (caveMissionProgress == null) return;
+
+        if (caveMissionProgress.DeliveredMinerals >= caveMissionProgress.TargetMinerals
+            && caveMissionProgress.BossDefeated)
+        {
+            ShowVictoryScreen();
+        }
     }
 
     public void QuitGame()

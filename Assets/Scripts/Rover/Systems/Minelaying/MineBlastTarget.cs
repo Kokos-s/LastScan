@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Events;
 public class MineBlastTarget : MonoBehaviour
@@ -6,22 +5,24 @@ public class MineBlastTarget : MonoBehaviour
     [SerializeField]
     private UnityEvent<int> onBlast = new UnityEvent<int>();
 
-    [SerializeField] private GameObject mineralPrefab;
-    [SerializeField] private Transform spawnPoint;
+    private bool diamondCollected;
 
-    private bool mineralSpawned;
-
-    public void ApplyBlast(int damage)
+    public void ApplyBlast(int damage, RoverInventory inventory)
     {
         onBlast.Invoke(damage);
 
-        if (mineralSpawned || mineralPrefab == null)
+        if (diamondCollected)
             return;
 
-        Vector3 spawnPosition = spawnPoint != null? spawnPoint.position: transform.position;
+        if (inventory == null)
+        {
+            Debug.LogWarning("RoverInventory not found. Diamond could not be collected.");
+            return;
+        }
 
-        Instantiate(mineralPrefab,spawnPosition,Quaternion.identity);
+        inventory.AddDiamond();
+        diamondCollected = true;
 
-        mineralSpawned = true;
+        Debug.Log("Diamond collected! Total: " + inventory.CollectedDiamonds);
     }
 }

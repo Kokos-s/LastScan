@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
-
 public class MissionCompletePanel : MonoBehaviour
 {
     [SerializeField] private GameObject panelRoot;
@@ -9,13 +8,11 @@ public class MissionCompletePanel : MonoBehaviour
     [SerializeField] private GameObject missionPanel;
     [SerializeField] private string message = "Mission finished!";
     [SerializeField] private float autoHideDelay = 6f;
-
     private void Awake()
     {
         if (panelRoot != null)
             panelRoot.SetActive(false);
     }
-
     public void Show()
     {
         if (missionPanel != null)
@@ -33,13 +30,14 @@ public class MissionCompletePanel : MonoBehaviour
             StartCoroutine(HideAfterDelay());
         }
     }
-
     public void Hide()
     {
         if (panelRoot != null)
             panelRoot.SetActive(false);
-    }
 
+        if (missionPanel != null)
+            missionPanel.SetActive(true);
+    }
     private IEnumerator HideAfterDelay()
     {
         yield return new WaitForSeconds(autoHideDelay);

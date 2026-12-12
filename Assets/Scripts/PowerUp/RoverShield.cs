@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class RoverShield : MonoBehaviour
 {
-    [SerializeField] private float shieldDuration = 10f;
+    [SerializeField] private float shieldDuration = 20f;
     [SerializeField] private float blockingRadius = 5f;
 
     [SerializeField] private GameObject shieldVisual;

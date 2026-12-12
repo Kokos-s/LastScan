@@ -56,6 +56,7 @@ public class RoverMine : MonoBehaviour
 
         List<RoverHealth> hitRovers = new List<RoverHealth>();
         List<MineBlastTarget> hitTargets = new List<MineBlastTarget>();
+        RoverInventory inventory = FindFirstObjectByType<RoverInventory>();
 
         foreach (Collider hit in hits)
         {
@@ -77,7 +78,7 @@ public class RoverMine : MonoBehaviour
             if (target != null && !hitTargets.Contains(target))
             {
                 hitTargets.Add(target);
-                target.ApplyBlast(damage);
+                target.ApplyBlast(damage, inventory);
             }
         }
 

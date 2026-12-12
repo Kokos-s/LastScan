@@ -11934,81 +11934,23 @@ MonoBehaviour:
   elbowJoint: {fileID: 188646659}
   rangedPhaseThreshold: 0.6
   phase1RangedChance: 0.1
-  phase1CooldownMultiplier: 2
-  phase2CooldownMultiplier: 0.6
-  phase2KeepDistance: 20
   chargePhaseThreshold: 0.3
-  chargeWindupTime: 0.9
   chargeAimUntil: 0.85
-  chargeAimTurnSpeed: 14
-  chargeSteerRate: 0
   chargeTopSpeed: 280
-  chargeAcceleration: 250
-  chargeRange: 1000
-  chargeTimeLimit: 10
-  chargeStartMaxDistance: 150
   chargeObstacleMask:
     serializedVersion: 2
     m_Bits: 896
-  chargeIgnoreHeight: 3
-  chargeSkin: 0.3
-  chargeDamage: 4
-  chargeKnockback: 15
-  chargeWidthMultiplier: 2.5
-  chargeHitForward: 2
-  chargeStopsOnPlayer: 1
-  chargeStunTime: 3
-  chargeSlideBackTime: 0.6
-  chargeCooldownAfterStun: 1.5
-  chargeHitShake: 1.2
-  chargeCrashShake: 2
-  showChargeArrow: 1
   chargeArrowShaft: 0.75
-  chargeArrowHeight: 0.3
-  chargeArrowColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  chargeArrowColor: {r: 0.49411765, g: 0.09019608, b: 0.09019608, a: 1}
   chargeWindupClip: {fileID: 8300000, guid: 396ba8d0b1669d241884680069c63e83, type: 3}
   crashClip: {fileID: 8300000, guid: 647b9286aa2e847499e952b55818a6aa, type: 3}
-  drillRange: 16.5
-  windupTime: 0.8
-  strikeTime: 0.35
-  recoverTime: 1.3
-  lungeDistance: 1.5
-  turnSpeed: 8
   armAxis: {x: 0, y: 1, z: 0}
-  armWindupAngle: -35
-  armStrikeAngle: 90
   elbowAxis: {x: 0, y: 1, z: 0}
-  elbowWindupAngle: 15
-  elbowStrikeAngle: -70
-  idleSpin: 200
-  windupSpin: 700
-  strikeSpin: 1500
-  pullBackOffset: 0.6
-  telegraphColor: {r: 0.745283, g: 0.23202209, b: 0.23202209, a: 1}
-  rockMinRange: 12
-  rockCooldown: 4
-  pickupDistance: 12
-  rockStopDistance: 8
-  rockApproachTimeout: 20
-  pickupTime: 0.5
-  throwWindup: 1
-  rockSwingTime: 0.25
-  throwSpeed: 14
-  leadFactor: 0.7
-  rockRecover: 1
-  rockMinFlightTime: 1.2
-  rockMaxFlightTime: 2.5
-  stuckCheckTime: 1.5
-  stuckMinMove: 0.5
-  rockBlacklistTime: 15
+  telegraphColor: {r: 0.49056602, g: 0.08793165, b: 0.08793165, a: 1}
   fingerA: {fileID: 363520888}
   fingerB: {fileID: 2078828503}
   fingerAAxis: {x: 0, y: 1, z: 0}
   fingerBAxis: {x: 0, y: 1, z: 0}
-  fingerAClosedAngle: 20
-  fingerBClosedAngle: -20
-  fingerCloseTime: 0.25
-  fingerOpenTime: 0.12
   discs:
   - {fileID: 3746335922231584578}
   - {fileID: 5372166189200590093}
@@ -12018,25 +11960,11 @@ MonoBehaviour:
   - {fileID: 1542630641}
   discStorage: {fileID: 1424519557}
   discHoldPoint: {fileID: 284641679}
-  discMaxRange: 40
-  discsPerAttack: 2
-  discPickupTime: 0.5
-  discWindup: 0.7
-  discInterval: 0.4
-  discSpread: 25
-  discRecover: 1.2
-  discCooldown: 5
   throwShoulder: {fileID: 705658874}
   throwElbow: {fileID: 656130069}
   throwShoulderAxis: {x: 1, y: 0, z: 0}
   throwElbowAxis: {x: 0, y: 0, z: 0}
-  throwShoulderBack: -70
-  throwShoulderForward: 50
-  throwElbowBack: 60
-  throwElbowForward: -20
-  throwSwingTime: 0.18
   releasePoint: 0.6
-  throwReturnTime: 0.3
 --- !u!195 &1150318954
 NavMeshAgent:
   m_ObjectHideFlags: 0

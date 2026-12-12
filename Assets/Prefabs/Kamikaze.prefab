@@ -318,7 +318,7 @@ MonoBehaviour:
   sightObstacles:
     serializedVersion: 2
     m_Bits: 0
-  alertClip: {fileID: 0}
+  alertClip: {fileID: 8300000, guid: 5d1353215c806ba46a70ede7d6c399ee, type: 3}
   explosionRadius: 12
   explosionDamage: 3
   explosionFx: {fileID: 0}

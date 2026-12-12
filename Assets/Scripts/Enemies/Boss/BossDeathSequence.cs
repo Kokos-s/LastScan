@@ -229,7 +229,12 @@ public class BossDeathSequence : MonoBehaviour
         Destroy(audioGo, 6f);
         foreach (var m in mats) if (m != null) Destroy(m);
 
-        VictoryManager.Instance.ShowVictoryScreen();
+        CaveMissionProgress missionProgress =
+        FindFirstObjectByType<CaveMissionProgress>();
+
+        if (missionProgress != null)
+            missionProgress.MarkBossDefeated();
+
         bossHealthBar.SetActive(false);
 
         gameObject.SetActive(false);

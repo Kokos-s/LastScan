@@ -30,6 +30,7 @@ public class AnomalyMovement : MonoBehaviour
     [SerializeField] private float alertDuration = 10f;
     [SerializeField] private float alertTurnSpeed = 1f;
     private float alertTimer;
+    private RoverShield roverShield;
 
     void Start()
     {
@@ -39,6 +40,9 @@ public class AnomalyMovement : MonoBehaviour
         mapMaxX = terrainPosition.x + terrainSize.x;
         mapMinZ = terrainPosition.z;
         mapMaxZ = terrainPosition.z + terrainSize.z;
+
+        if (rover != null)
+            roverShield = rover.GetComponent<RoverShield>();
 
         wanderTarget = GetRandomWanderPoint();
     }
@@ -87,15 +91,38 @@ public class AnomalyMovement : MonoBehaviour
     void UpdateAlerted()
     {
         Vector3 directionToTarget = (rover.position - transform.position).normalized;
-        Vector3 newDirection = Vector3.RotateTowards(transform.forward, directionToTarget, alertTurnSpeed * Time.deltaTime, 0f);
+
+        Vector3 newDirection = Vector3.RotateTowards(transform.forward,directionToTarget,alertTurnSpeed * Time.deltaTime,0f);
+
         transform.rotation = Quaternion.LookRotation(newDirection);
-        transform.position += transform.forward * alertSpeed * Time.deltaTime;
+
+        Vector3 nextPosition = transform.position +
+            transform.forward * alertSpeed * Time.deltaTime;
+
+        if (roverShield != null && roverShield.IsActive)
+        {
+            Vector3 directionFromRover = nextPosition - rover.position;
+
+            if (directionFromRover.magnitude < roverShield.BlockingRadius)
+            {
+                if (directionFromRover.sqrMagnitude < 0.001f)
+                    directionFromRover = -directionToTarget;
+
+                nextPosition = rover.position + directionFromRover.normalized * roverShield.BlockingRadius;
+            }
+        }
+
+        transform.position = nextPosition;
 
         float groundHeight = terrain.SampleHeight(transform.position);
         float minHeight = groundHeight + hoverHeight;
 
         if (transform.position.y < minHeight)
-            transform.position = new Vector3(transform.position.x, minHeight, transform.position.z);
+            transform.position = new Vector3(
+                transform.position.x,
+                minHeight,
+                transform.position.z
+            );
 
         alertTimer -= Time.deltaTime;
 
@@ -106,3 +133,4 @@ public class AnomalyMovement : MonoBehaviour
         }
     }
 }
+    

@@ -24,17 +24,36 @@ public class BatteryFeedback : MonoBehaviour
 
     public void PlayCollectEffect(Vector3 position)
     {
+        PlayCollectEffect(position, collectSound);
+    }
+
+    public void PlayCollectEffect(Vector3 position, AudioClip soundOverride)
+    {
         if (collectParticlesPrefab != null)
         {
-            ParticleSystem instance = Instantiate(collectParticlesPrefab, position, Quaternion.identity);
+            ParticleSystem instance = Instantiate(
+                collectParticlesPrefab,
+                position,
+                Quaternion.identity
+            );
+
             instance.Play();
-            Destroy(instance.gameObject, instance.main.duration + instance.main.startLifetime.constantMax);
+
+            Destroy(
+                instance.gameObject,
+                instance.main.duration +
+                instance.main.startLifetime.constantMax
+            );
         }
 
-        if (collectSound != null && audioSource != null)
+        AudioClip soundToPlay = soundOverride != null
+            ? soundOverride
+            : collectSound;
+
+        if (soundToPlay != null && audioSource != null)
         {
             audioSource.pitch = Random.Range(pitchMin, pitchMax);
-            audioSource.PlayOneShot(collectSound);
+            audioSource.PlayOneShot(soundToPlay);
         }
     }
 }

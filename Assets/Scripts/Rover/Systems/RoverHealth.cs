@@ -16,6 +16,7 @@ public class RoverHealth : MonoBehaviour, IDamageable
     public GameObject modelStage4;
 
     private RoverHitFeedback hitFeedback;
+    private RoverShield roverShield;
 
     public bool IsDead => currentHealth <= 0;
 
@@ -24,6 +25,7 @@ public class RoverHealth : MonoBehaviour, IDamageable
         if (maxHealth <= 0) maxHealth = 10f;
         currentHealth = maxHealth;
         hitFeedback = GetComponent<RoverHitFeedback>();
+        roverShield = GetComponent<RoverShield>();
     }
 
     private void Start()
@@ -45,6 +47,9 @@ public class RoverHealth : MonoBehaviour, IDamageable
     private void ApplyDamage(float amount, bool impact)
     {
         if (IsDead)
+            return;
+
+        if (roverShield != null && roverShield.IsActive)
             return;
 
         currentHealth -= amount;

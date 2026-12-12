@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-
 public class BaseUnloadingDisplay : MonoBehaviour
 {
     [SerializeField] private BaseUnloading unloading;
@@ -14,19 +13,46 @@ public class BaseUnloadingDisplay : MonoBehaviour
             return;
         }
 
-        label.enabled = true;
+        if (unloading.HasOre)
+        {
+            label.enabled = true;
 
-        if (!unloading.HasOre)
-        {
-            label.text = "No ore on board.";
+            if (unloading.IsUnloading)
+            {
+                label.text =
+                    "Unloading ore... Repairing rover...";
+            }
+            else
+            {
+                label.text =
+                    "Hold F to unload ore and repair your rover.";
+            }
+
+            return;
         }
-        else if (unloading.IsUnloading)
+
+        if (unloading.HasDiamonds)
         {
-            label.text = "Unloading ore... Repairing rover...";
+            label.enabled = true;
+
+            if (unloading.IsUnloading)
+            {
+                label.text = "Unloading diamonds...";
+            }
+            else
+            {
+                label.text = "Hold F to unload diamonds.";
+            }
+
+            return;
         }
-        else
+
+        if (unloading.OreMissionCompleted)
         {
-            label.text = "Hold F to unload ore and repair your rover.";
+            label.enabled = false;
+            return;
         }
+        label.enabled = true;
+        label.text = "No ore on board.";
     }
 }

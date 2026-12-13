@@ -6,22 +6,12 @@ public class ShieldPowerUp : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        RoverShield roverShield =
-            other.GetComponentInParent<RoverShield>();
-
+        RoverShield roverShield = other.GetComponentInParent<RoverShield>();
         if (roverShield == null)
             return;
-
         roverShield.ActivateShield();
-
         if (BatteryFeedback.Instance != null)
-        {
-            BatteryFeedback.Instance.PlayCollectEffect(
-                transform.position,
-                collectSound
-            );
-        }
-
+            BatteryFeedback.Instance.PlayCollectEffect(transform.position, collectSound);
         Destroy(gameObject);
     }
 }

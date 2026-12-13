@@ -12558,6 +12558,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 817835653}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &823780019 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6438595366160165846, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+  m_PrefabInstance: {fileID: 3435739283248676061}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3895d72899ba0f4498de0e12d75be732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &828863413
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14923,6 +14934,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419573290}
     m_Modifications:
+    - target: {fileID: 6075486833092818521, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: minimapCamera
+      value: 
+      objectReference: {fileID: 923002787}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp (2)
@@ -14977,6 +14992,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8874040358458960533, guid: b04d8427797758e41896b5652f46bca0, type: 3}
   m_PrefabInstance: {fileID: 983408419}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &983408426 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6438595366160165846, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+  m_PrefabInstance: {fileID: 983408419}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3895d72899ba0f4498de0e12d75be732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &990248671
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15228,6 +15254,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419573290}
     m_Modifications:
+    - target: {fileID: 6075486833092818521, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: minimapCamera
+      value: 
+      objectReference: {fileID: 923002787}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp (1)
@@ -16040,6 +16070,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419573290}
     m_Modifications:
+    - target: {fileID: 6075486833092818521, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: minimapCamera
+      value: 
+      objectReference: {fileID: 923002787}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp (3)
@@ -16610,7 +16644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2782841412803039531, guid: 2c7cf51cae9b5d4499c8ab20510baa12, type: 3}
       propertyPath: m_text
-      value: "FULL MAP SCAN \xB7 SINGLE USE\n\nPress F to reveal the complete map."
+      value: "FULL MAP SCAN \xB7 SINGLE USE\n\nPress V to reveal the complete map."
       objectReference: {fileID: 0}
     - target: {fileID: 2782841412803039531, guid: 2c7cf51cae9b5d4499c8ab20510baa12, type: 3}
       propertyPath: m_fontAsset
@@ -20849,6 +20883,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d05855eaf899aa744877aa045e7517b3, type: 3}
   m_PrefabInstance: {fileID: 1612357452}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1615564720 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6438595366160165846, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+  m_PrefabInstance: {fileID: 1171010945}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3895d72899ba0f4498de0e12d75be732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1619748637 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8134439958494597068, guid: 5c6925823dccd8d4fac7969a5b1c45bf, type: 3}
@@ -22875,6 +22920,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2448687609773670234, guid: 965deff9b20f69a4184acd7375d5de68, type: 3}
   m_PrefabInstance: {fileID: 2437513391191120431}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1811779430 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6438595366160165846, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+  m_PrefabInstance: {fileID: 1043815064}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3895d72899ba0f4498de0e12d75be732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1816385820 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5391718188842877656, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
@@ -32651,7 +32707,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7967813576069314795, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
       propertyPath: targets.Array.size
-      value: 18
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 7967813576069314795, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
       propertyPath: 'targets.Array.data[0]'
@@ -32725,6 +32781,22 @@ PrefabInstance:
       propertyPath: 'targets.Array.data[17]'
       value: 
       objectReference: {fileID: 741042068}
+    - target: {fileID: 7967813576069314795, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
+      propertyPath: 'targets.Array.data[18]'
+      value: 
+      objectReference: {fileID: 823780019}
+    - target: {fileID: 7967813576069314795, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
+      propertyPath: 'targets.Array.data[19]'
+      value: 
+      objectReference: {fileID: 1811779430}
+    - target: {fileID: 7967813576069314795, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
+      propertyPath: 'targets.Array.data[20]'
+      value: 
+      objectReference: {fileID: 983408426}
+    - target: {fileID: 7967813576069314795, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
+      propertyPath: 'targets.Array.data[21]'
+      value: 
+      objectReference: {fileID: 1615564720}
     - target: {fileID: 8034742670404093148, guid: 69a93a8b41025914cbb62e37ca8da8a9, type: 3}
       propertyPath: m_Layer
       value: 10
@@ -32874,6 +32946,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419573290}
     m_Modifications:
+    - target: {fileID: 6075486833092818521, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: minimapCamera
+      value: 
+      objectReference: {fileID: 923002787}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp
@@ -33187,31 +33263,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -245
+      value: 206.20001
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 854
+      value: 41.6
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1109
+      value: -303.3
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.08763623
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.00032863507
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9961455
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.0037355167
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2057483662924299910, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -33231,19 +33307,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6349124284933914620, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: field of view
-      value: 40
+      value: 60.000004
       objectReference: {fileID: 0}
     - target: {fileID: 6349124284933914620, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: far clip plane
-      value: 5000
+      value: 3000
       objectReference: {fileID: 0}
     - target: {fileID: 6349124284933914620, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: near clip plane
-      value: 0.1
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 6349124284933914620, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: orthographic size
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6349124284933914620, guid: 013ec6923f3e4694792205448929c8a1, type: 3}
       propertyPath: m_CullingMask.m_Bits

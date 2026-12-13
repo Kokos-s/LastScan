@@ -10,12 +10,7 @@ public class FullMapPickup : MonoBehaviour
         if (rover != null && rover.TryAddCharge())
         {
             if (BatteryFeedback.Instance != null)
-            {
-                BatteryFeedback.Instance.PlayCollectEffect(
-                    transform.position,
-                    collectSound
-                );
-            }
+                BatteryFeedback.Instance.PlayCollectEffect(transform.position, collectSound);
 
             Destroy(gameObject);
         }

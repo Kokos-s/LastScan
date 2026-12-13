@@ -29,7 +29,7 @@ public class RoverFullMap : MonoBehaviour
         if (!hasCharge || isMapOpen || Time.timeScale == 0f)
             return;
 
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.vKey.wasPressedThisFrame)
             StartCoroutine(ShowMap());
     }
 

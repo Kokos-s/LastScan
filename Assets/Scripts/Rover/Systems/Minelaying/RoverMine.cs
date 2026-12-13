@@ -47,12 +47,7 @@ public class RoverMine : MonoBehaviour
 
     private void Explode()
     {
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position,
-            blastRadius,
-            Physics.AllLayers,
-            QueryTriggerInteraction.Collide
-        );
+        Collider[] hits = Physics.OverlapSphere(transform.position, blastRadius, Physics.AllLayers, QueryTriggerInteraction.Collide);
 
         List<RoverHealth> hitRovers = new List<RoverHealth>();
         List<MineBlastTarget> hitTargets = new List<MineBlastTarget>();

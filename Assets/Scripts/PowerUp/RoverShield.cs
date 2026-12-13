@@ -29,7 +29,6 @@ public class RoverShield : MonoBehaviour
     {
         if (shieldCoroutine != null)
             StopCoroutine(shieldCoroutine);
-
         shieldCoroutine = StartCoroutine(ShieldRoutine());
     }
     private IEnumerator ShieldRoutine()
@@ -40,21 +39,14 @@ public class RoverShield : MonoBehaviour
         {
             shieldVisual.SetActive(true);
             shieldVisual.transform.localScale = Vector3.zero;
-
             float timer = 0f;
-
             while (timer < expandDuration)
             {
                 timer += Time.deltaTime;
-
                 float progress = Mathf.Clamp01(timer / expandDuration);
-
-                shieldVisual.transform.localScale =
-                    Vector3.Lerp(Vector3.zero, originalScale, progress);
-
+                shieldVisual.transform.localScale = Vector3.Lerp(Vector3.zero, originalScale, progress);
                 yield return null;
             }
-
             shieldVisual.transform.localScale = originalScale;
         }
 
@@ -69,12 +61,8 @@ public class RoverShield : MonoBehaviour
             while (timer < disappearDuration)
             {
                 timer += Time.deltaTime;
-
                 float progress = Mathf.Clamp01(timer / disappearDuration);
-
-                shieldVisual.transform.localScale =
-                    Vector3.Lerp(originalScale, Vector3.zero, progress);
-
+                shieldVisual.transform.localScale = Vector3.Lerp(originalScale, Vector3.zero, progress);
                 yield return null;
             }
 

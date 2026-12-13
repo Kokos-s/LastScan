@@ -1392,6 +1392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slides: []
   menuSceneName: MainMenu
+  caveMissionProgress: {fileID: 0}
   descriptionText: {fileID: 0}
   descriptionBackground: {fileID: 0}
   skipText: {fileID: 0}
@@ -10040,7 +10041,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Main_Menu
+          m_StringArgument: Main_Menu Final
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &560075525
@@ -18246,6 +18247,10 @@ MonoBehaviour:
   caveSceneName: Boss_Cave
   caveRootName: CaveWorld
   caveSpawnName: CaveSpawnPoint
+  caveIntroPanel: {fileID: 0}
+  gameMissions: {fileID: 0}
+  surfaceMissionPanel: {fileID: 0}
+  caveMissionPanel: {fileID: 0}
   fadeGroup: {fileID: 560372688}
   fadeTime: 0.4
 --- !u!4 &1648187636

@@ -6,7 +6,7 @@ public class RoverMine : MonoBehaviour
 {
     [SerializeField] private float fuseSeconds = 5f;
     [SerializeField] private float blastRadius = 3f;
-    [SerializeField] private int damage = 1;
+    [SerializeField] private int damage = 3;   
     [SerializeField] private GameObject explosionEffect;
     [SerializeField] private AudioClip tickSound;
     [SerializeField] private AudioClip explosionSound;
@@ -47,33 +47,50 @@ public class RoverMine : MonoBehaviour
 
     private void Explode()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, blastRadius, Physics.AllLayers, QueryTriggerInteraction.Collide);
+        Collider[] hits = Physics.OverlapSphere(
+            transform.position,
+            blastRadius,
+            Physics.AllLayers,
+            QueryTriggerInteraction.Collide
+        );
 
-        List<RoverHealth> hitRovers = new List<RoverHealth>();
-        List<MineBlastTarget> hitTargets = new List<MineBlastTarget>();
         RoverInventory inventory = FindFirstObjectByType<RoverInventory>();
+
+        HashSet<object> done = new HashSet<object>();
 
         foreach (Collider hit in hits)
         {
             if (hit == null)
                 continue;
 
+           
             RoverHealth rover = hit.GetComponentInParent<RoverHealth>();
+            if (rover != null && !rover.IsDead && done.Add(rover))
+                rover.TakeImpactDamage(damage);
 
-            if (rover != null && !rover.IsDead && !hitRovers.Contains(rover))
-            {
-                hitRovers.Add(rover);
-
-                IDamageable damageable = rover;
-                damageable.TakeImpactDamage(damage);
-            }
-
+           
             MineBlastTarget target = hit.GetComponentInParent<MineBlastTarget>();
-
-            if (target != null && !hitTargets.Contains(target))
-            {
-                hitTargets.Add(target);
+            if (target != null && done.Add(target))
                 target.ApplyBlast(damage, inventory);
+
+            
+            bool isBoss = hit.GetComponentInParent<BossController>() != null;
+            bool isKamikaze = hit.GetComponentInParent<KamikazeEnemy>() != null;
+
+            if (isBoss || isKamikaze)
+            {
+                IDamageable enemy = hit.GetComponentInParent<IDamageable>();
+                if (enemy != null && done.Add(enemy))
+                {
+                    enemy.TakeDamage(damage);
+
+                    var fb = hit.GetComponentInParent<BossHitFeedback>();
+                    if (fb != null)
+                    {
+                        Vector3 point = hit.ClosestPoint(transform.position);
+                        fb.Play(point, transform.position - point);
+                    }
+                }
             }
         }
 

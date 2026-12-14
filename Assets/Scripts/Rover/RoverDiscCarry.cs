@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
 public class RoverDiscCarry : MonoBehaviour
@@ -8,19 +9,14 @@ public class RoverDiscCarry : MonoBehaviour
     [SerializeField] private float pickupRadius = 8f;
     [SerializeField] private float pickupTime = 0.3f;
     [SerializeField] private RoverGripper gripper;   
-
-    
     [SerializeField] private float rockThrowSpeed = 25f;
     [SerializeField] private float rockMinFlightTime = 0.7f;
     [SerializeField] private float rockThrowDistance = 60f;
-
-    
     [SerializeField] private float rockAimAssistAngle = 35f;   
     [SerializeField] private float aimAssistAngle = 12f;       
-    [SerializeField] private float aimYawOffset = 0f;          
+    [SerializeField] private float aimYawOffset = 0f;
     [SerializeField] private float rockLeadFactor = 1f;        
     [SerializeField] private float maxBossSpeedForLead = 40f;  
-
     [SerializeField] private bool highlightEnabled = true;
     [SerializeField] private Color highlightColor = new Color(1f, 0.6f, 0.15f);
     [SerializeField] private float highlightIntensity = 2.5f;
@@ -33,7 +29,7 @@ public class RoverDiscCarry : MonoBehaviour
     private bool picking;
     private PickupHighlight currentHighlight;
 
-    
+   
     private Transform bossTr;
     private Collider bossCol;
     private Vector3 lastBossPos;
@@ -64,7 +60,6 @@ public class RoverDiscCarry : MonoBehaviour
             return;
         }
 
-        
         if (heldRock == null && heldDisc == null && !picking && gripper != null)
             gripper.Open();
 
@@ -104,11 +99,7 @@ public class RoverDiscCarry : MonoBehaviour
         hasLastBossPos = true;
     }
 
-    private Vector3 BossCenter()
-    {
-        return bossCol != null ? bossCol.bounds.center : bossTr.position;
-    }
-
+    
     private void UpdateHighlight()
     {
         if (!highlightEnabled || picking || heldDisc != null || heldRock != null)
@@ -161,6 +152,7 @@ public class RoverDiscCarry : MonoBehaviour
         }
     }
 
+    
     private Vector3 AimForward()
     {
         Vector3 f = Quaternion.Euler(0f, aimYawOffset, 0f) * transform.forward;
@@ -168,22 +160,67 @@ public class RoverDiscCarry : MonoBehaviour
         return f.sqrMagnitude < 0.001f ? Vector3.forward : f.normalized;
     }
 
-    // Босс в конусе прицела?
-    private bool BossInCone(Vector3 from, float angle, out Vector3 center)
+    private static Vector3 CenterOf(Transform t)
     {
-        center = Vector3.zero;
-        if (bossTr == null || !bossTr.gameObject.activeInHierarchy) return false;
-
-        center = BossCenter();
-
-        Vector3 toBoss = center - from;
-        toBoss.y = 0f;
-        if (toBoss.sqrMagnitude < 0.01f) return true;
-
-        return Vector3.Angle(AimForward(), toBoss) <= angle;
+        var c = t.GetComponent<Collider>();
+        if (c == null) c = t.GetComponentInChildren<Collider>();
+        return c != null ? c.bounds.center : t.position;
     }
 
     
+    private bool TryGetTarget(Vector3 from, float angle, out Transform target, out Vector3 center)
+    {
+        target = null;
+        center = Vector3.zero;
+        if (angle <= 0f) return false;
+
+        Vector3 fwd = AimForward();
+        float bestAngle = angle;
+
+        if (bossTr != null && bossTr.gameObject.activeInHierarchy)
+            Consider(bossTr, from, fwd, ref bestAngle, ref target, ref center);
+
+        foreach (var k in FindObjectsByType<KamikazeEnemy>(FindObjectsSortMode.None))
+        {
+            if (k == null || k.CurrentState == KamikazeEnemy.State.Dead) continue;
+            Consider(k.transform, from, fwd, ref bestAngle, ref target, ref center);
+        }
+
+        return target != null;
+    }
+
+    private void Consider(Transform t, Vector3 from, Vector3 fwd,
+                          ref float bestAngle, ref Transform best, ref Vector3 bestCenter)
+    {
+        Vector3 c = t == bossTr && bossCol != null ? bossCol.bounds.center : CenterOf(t);
+        Vector3 to = c - from;
+        to.y = 0f;
+
+        float a = to.sqrMagnitude < 0.01f ? 0f : Vector3.Angle(fwd, to);
+        if (a <= bestAngle)
+        {
+            bestAngle = a;
+            best = t;
+            bestCenter = c;
+        }
+    }
+    private Vector3 VelocityOf(Transform t)
+    {
+        if (t == bossTr)
+        {
+            Vector3 v = bossVelocity;
+            return v.magnitude > maxBossSpeedForLead ? Vector3.zero : v;
+        }
+
+        var agent = t.GetComponent<NavMeshAgent>();
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            Vector3 v = agent.velocity;
+            v.y = 0f;
+            return v;
+        }
+        return Vector3.zero;
+    }
     private void TryPickup()
     {
         FindNearestPickup(out BossDisc disc, out RockProjectile rock);
@@ -239,12 +276,10 @@ public class RoverDiscCarry : MonoBehaviour
         if (gripper != null) gripper.Close();
         picking = false;
     }
-
-    
     private void ThrowDisc()
     {
         Vector3 from = heldDisc.transform.position;
-        Vector3 dir = BossInCone(from, aimAssistAngle, out Vector3 center)
+        Vector3 dir = TryGetTarget(from, aimAssistAngle, out Transform tgt, out Vector3 center)
             ? center - from
             : AimForward();
 
@@ -260,11 +295,9 @@ public class RoverDiscCarry : MonoBehaviour
         Vector3 target;
         float flight;
 
-        if (BossInCone(start, rockAimAssistAngle, out Vector3 center))
+        if (TryGetTarget(start, rockAimAssistAngle, out Transform tgt, out Vector3 center))
         {
-            
-            Vector3 v = bossVelocity;
-            if (v.magnitude > maxBossSpeedForLead) v = Vector3.zero;
+            Vector3 v = VelocityOf(tgt);
 
             target = center;
             flight = Mathf.Max(rockMinFlightTime, Vector3.Distance(start, target) / rockThrowSpeed);
@@ -277,7 +310,6 @@ public class RoverDiscCarry : MonoBehaviour
         }
         else
         {
-            
             target = start + AimForward() * rockThrowDistance;
             flight = Mathf.Max(rockMinFlightTime, Vector3.Distance(start, target) / rockThrowSpeed);
         }
@@ -297,12 +329,10 @@ public class RoverDiscCarry : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawLine(p, p + f * 40f);
 
-        
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(p, p + Quaternion.Euler(0f, rockAimAssistAngle, 0f) * f * 40f);
         Gizmos.DrawLine(p, p + Quaternion.Euler(0f, -rockAimAssistAngle, 0f) * f * 40f);
 
-        
         Gizmos.color = Color.yellow;
         Gizmos.DrawLine(p, p + Quaternion.Euler(0f, aimAssistAngle, 0f) * f * 40f);
         Gizmos.DrawLine(p, p + Quaternion.Euler(0f, -aimAssistAngle, 0f) * f * 40f);

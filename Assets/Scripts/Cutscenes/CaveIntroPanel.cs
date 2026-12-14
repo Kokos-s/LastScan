@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
-
 public class CaveIntroPanel : MonoBehaviour
 {
     [SerializeField] private GameObject panelRoot;
@@ -20,6 +19,9 @@ public class CaveIntroPanel : MonoBehaviour
 
     private bool hasPlayed;
     private float previousTimeScale;
+    private GameObject missionPanelToHide;
+    private bool missionPanelWasActive;
+    private bool introInProgress;
 
     private void Awake()
     {
@@ -27,19 +29,28 @@ public class CaveIntroPanel : MonoBehaviour
             panelRoot.SetActive(false);
     }
 
-    public void ShowIntro()
+    public void ShowIntro(GameObject missionPanel = null)
     {
         if (hasPlayed)
             return;
 
         hasPlayed = true;
+        missionPanelToHide = missionPanel;
         StartCoroutine(ShowRoutine());
     }
 
     private IEnumerator ShowRoutine()
     {
         previousTimeScale = Time.timeScale;
+        introInProgress = true;
         Time.timeScale = 0f;
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.CaveIntro, true);
+
+        if (missionPanelToHide != null)
+        {
+            missionPanelWasActive = missionPanelToHide.activeSelf;
+            missionPanelToHide.SetActive(false);
+        }
 
         if (messageText != null)
             messageText.text = message;
@@ -52,6 +63,23 @@ public class CaveIntroPanel : MonoBehaviour
         if (panelRoot != null)
             panelRoot.SetActive(false);
 
+        if (missionPanelToHide != null)
+            missionPanelToHide.SetActive(missionPanelWasActive);
+
         Time.timeScale = previousTimeScale;
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.CaveIntro, false);
+        introInProgress = false;
+    }
+    private void OnDestroy()
+    {
+        PlayerActionLock.SetLock(
+            PlayerActionLock.LockReason.CaveIntro,
+            false
+        );
+
+        if (introInProgress)
+        {
+            Time.timeScale = previousTimeScale;
+        }
     }
 }

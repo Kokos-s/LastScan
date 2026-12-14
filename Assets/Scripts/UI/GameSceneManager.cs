@@ -1,7 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System;
-
 public class SceneManager : MonoBehaviour
 {
     public GameObject mainMenu;
@@ -13,12 +10,12 @@ public class SceneManager : MonoBehaviour
     private bool cinematicPlaying = false;
 
     private bool isPaused = false;
-    
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (pauseMenu == null || isPaused || cinematicPlaying) return;
+            if (pauseMenu == null || isPaused || cinematicPlaying || PlayerActionLock.IsLocked) return;
 
             PauseGame();
         }
@@ -51,6 +48,7 @@ public class SceneManager : MonoBehaviour
         pauseMenu.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.PauseMenu, true);
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -61,13 +59,16 @@ public class SceneManager : MonoBehaviour
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.PauseMenu, false);
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
     public void PlayScene(string name)
     {
-        AudioListener.pause = false;
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.PauseMenu, false);
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.CaveIntro, false);
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.Cutscene, false);
         Time.timeScale = 1f;
         UnityEngine.SceneManagement.SceneManager.LoadScene(name);
     }

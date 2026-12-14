@@ -120,7 +120,7 @@ public class WorldSwitcher : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         if (caveIntroPanel != null)
-            caveIntroPanel.ShowIntro();
+            caveIntroPanel.ShowIntro(caveMissionPanel);
 
         busy = false;
     }

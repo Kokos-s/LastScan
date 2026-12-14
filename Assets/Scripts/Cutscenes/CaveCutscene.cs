@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
 using Unity.Cinemachine;
-
 public class CaveCutscene : MonoBehaviour
 {
     [SerializeField] private GameMissions missions;
@@ -15,9 +14,9 @@ public class CaveCutscene : MonoBehaviour
     [SerializeField] private MonoBehaviour[] disableDuringCutscene;
     [SerializeField] private GameObject[] hideDuringCutscene;
 
-    
+
     [SerializeField] private bool pauseGame = true;
-    [SerializeField] private bool pauseAudio = false;   
+    [SerializeField] private bool pauseAudio = false;
 
     private bool isPlaying = false;
     private MonoBehaviour cameraScript;
@@ -29,7 +28,7 @@ public class CaveCutscene : MonoBehaviour
     {
         brain.enabled = false;
 
-        
+
         director.timeUpdateMode = DirectorUpdateMode.UnscaledGameTime;
         brain.IgnoreTimeScale = true;
 
@@ -52,12 +51,14 @@ public class CaveCutscene : MonoBehaviour
         missions.OnMissionCompleted -= Play;
         director.stopped -= OnStopped;
 
-        
+
         if (isPlaying)
         {
             Resume();
             SetScanPulsesVisible(true);
         }
+
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.Cutscene, false);
     }
 
     private void Update()
@@ -68,29 +69,29 @@ public class CaveCutscene : MonoBehaviour
 
     private void Pause()
     {
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.Cutscene, true);
+
         if (!pauseGame) return;
 
         savedTimeScale = Time.timeScale;
         Time.timeScale = 0f;
 
-        if (pauseAudio)
-            AudioListener.pause = true;
     }
 
     private void Resume()
     {
         isPlaying = false;
 
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.Cutscene, false);
+
         if (pauseGame)
         {
             Time.timeScale = savedTimeScale;
 
-            if (pauseAudio)
-                AudioListener.pause = false;
         }
     }
 
-    
+
     private void SetScanPulsesVisible(bool visible)
     {
         foreach (ScanPulseEffect pulse in ScanPulseEffect.All)

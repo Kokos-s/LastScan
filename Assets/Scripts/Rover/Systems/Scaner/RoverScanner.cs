@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class RoverScanner : MonoBehaviour
 {
     [SerializeField] private RoverEnergy energy;
@@ -32,6 +31,20 @@ public class RoverScanner : MonoBehaviour
 
     private void Update()
     {
+        if (PlayerActionLock.IsLocked || Time.timeScale == 0f)
+        {
+            scanLabelTimer = 0f;
+            notEnoughEnergyTimer = 0f;
+
+            if (scanActiveLabel != null)
+                scanActiveLabel.SetActive(false);
+
+            if (notEnoughEnergyLabel != null)
+                notEnoughEnergyLabel.SetActive(false);
+
+            return;
+        }
+
         if (controls.Rover.Scan.WasPressedThisFrame() && scanLabelTimer <= 0f)
             TryActivateScan();
 

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
 public class ScannerHighlight : MonoBehaviour
 {
     [SerializeField] private Key key = Key.N;
@@ -18,15 +17,13 @@ public class ScannerHighlight : MonoBehaviour
     [SerializeField] private Color discColor = new Color(1f, 0.95f, 0.2f);
     [SerializeField] private Color columnColor = new Color(1f, 0.25f, 0.25f);
     [SerializeField] private Color mineralColor = new Color(0.3f, 1f, 0.4f);
-
     private enum Kind { Rock, Wreck, Disc, Column, Mineral }
-
     private class Entry
     {
         public Kind kind;
         public RockProjectile rock;
         public BossDisc disc;
-        public Transform target;     
+        public Transform target;
         public Collider targetCol;
         public Image img;
     }
@@ -40,6 +37,15 @@ public class ScannerHighlight : MonoBehaviour
 
     private void Update()
     {
+        // Oculta los indicadores y no acepta nuevas activaciones durante cualquier bloqueo.
+        if (PlayerActionLock.IsLocked || Time.timeScale == 0f)
+        {
+            if (active || canvasGo != null)
+                Deactivate();
+
+            return;
+        }
+
         if (Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame)
             Activate();
 
@@ -177,7 +183,7 @@ public class ScannerHighlight : MonoBehaviour
                 return true;
 
             case Kind.Mineral:
-                
+
                 if (e.target == null || !e.target.gameObject.activeInHierarchy) return false;
                 world = TopPoint(e);
                 return true;

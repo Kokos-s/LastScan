@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class RoverMovement : MonoBehaviour
 {
@@ -74,6 +73,18 @@ public class RoverMovement : MonoBehaviour
     {
         isBoosting = false;
         isMotorRunning = false;
+
+        // Bloquea solamente el desplazamiento; las demás interacciones siguen habilitadas.
+        if (PlayerActionLock.IsLocked || Time.timeScale == 0f)
+        {
+            ApplyWheelForces(wheelFrontLeft, 0f, parkingBrakeForce);
+            ApplyWheelForces(wheelMiddleLeft, 0f, parkingBrakeForce);
+            ApplyWheelForces(wheelRearLeft, 0f, parkingBrakeForce);
+            ApplyWheelForces(wheelFrontRight, 0f, parkingBrakeForce);
+            ApplyWheelForces(wheelMiddleRight, 0f, parkingBrakeForce);
+            ApplyWheelForces(wheelRearRight, 0f, parkingBrakeForce);
+            return;
+        }
 
         if (robotController != null && robotController.IsBusy)
         {

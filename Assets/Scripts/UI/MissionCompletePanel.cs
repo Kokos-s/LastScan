@@ -15,6 +15,7 @@ public class MissionCompletePanel : MonoBehaviour
     }
     public void Show()
     {
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.MissionComplete, true);
         if (missionPanel != null)
             missionPanel.SetActive(false);
 
@@ -32,6 +33,7 @@ public class MissionCompletePanel : MonoBehaviour
     }
     public void Hide()
     {
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.MissionComplete, false);
         if (panelRoot != null)
             panelRoot.SetActive(false);
 
@@ -42,5 +44,10 @@ public class MissionCompletePanel : MonoBehaviour
     {
         yield return new WaitForSeconds(autoHideDelay);
         Hide();
+    }
+
+    private void OnDisable()
+    {
+        PlayerActionLock.SetLock(PlayerActionLock.LockReason.MissionComplete, false);
     }
 }

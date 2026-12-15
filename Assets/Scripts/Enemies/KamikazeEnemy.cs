@@ -8,36 +8,39 @@ using UnityEngine.AI;
 public class KamikazeEnemy : MonoBehaviour
 {
     public enum State { Idle, Alert, Charge, Dead }
-    
     [SerializeField] private float detectRange = 30f;
     [SerializeField] private float loseRange = 60f;
-    private bool requireLineOfSight = true;
-    [SerializeField] private LayerMask sightObstacles;          
-    private float eyeHeight = 1.5f;
-    private float loseSightTime = 2f;          
-
-   
-    private float alertTime = 0.5f;
-    private float alertPulseScale = 0.25f;
-    private float alertTurnSpeed = 15f;
+    [SerializeField] private bool requireLineOfSight = true;
+    [SerializeField] private LayerMask sightObstacles;
+    [SerializeField] private float eyeHeight = 1.5f;
+    [SerializeField] private float loseSightTime = 2f;
+    [SerializeField] private float alertTime = 0.5f;
+    [SerializeField] private float alertPulseScale = 0.25f;
+    [SerializeField] private float alertTurnSpeed = 15f;
     [SerializeField] private AudioClip alertClip;
-
-    
-    private float chargeSpeed = 60f;
-    private float chargeAcceleration = 300f;
-    private float chargeAngularSpeed = 900f;
-    private float touchDistance = 1.5f;        
-
-    
+    [SerializeField] private float chargeSpeed = 60f;
+    [SerializeField] private float chargeAcceleration = 300f;
+    [SerializeField] private float chargeAngularSpeed = 900f;
+    [SerializeField] private float touchDistance = 1.5f;
     [SerializeField] private float explosionRadius = 12f;
     [SerializeField] private float explosionDamage = 3f;
-    private float knockback = 20f;
-    private bool explodeDamagesOnDeath = false; 
+    [SerializeField] private float knockback = 20f;
+    [SerializeField] private bool explodeDamagesOnDeath = false;
     [SerializeField] private ParticleSystem explosionFx;
-    private float explosionFxScale = 4f;
+    [SerializeField] private float explosionFxScale = 4f;
     [SerializeField] private AudioClip explosionClip;
-    private float shakeAmplitude = 1.2f;
-    private float shakeRange = 60f;            
+    [SerializeField] private float explosionVolume = 1f;
+    [SerializeField] private float shakeAmplitude = 1.2f;
+    [SerializeField] private float shakeRange = 60f;
+    [SerializeField, Range(0f, 1f)] private float spatialBlend = 0.4f;   
+    [SerializeField] private float soundMinDistance = 30f;
+    [SerializeField] private float soundMaxDistance = 300f;
+    [SerializeField] private AudioClip[] hitClips;
+    [SerializeField] private Vector2 hitPitchRange = new Vector2(0.9f, 1.1f);
+    [SerializeField] private float hitSoundVolume = 1f;
+    [SerializeField] private ParticleSystem hitSparksPrefab;
+    [SerializeField] private float hitSparkScale = 2f;
+    [SerializeField] private float hitSparkOffset = 1f;
 
     private NavMeshAgent agent;
     private Health health;
@@ -64,12 +67,20 @@ public class KamikazeEnemy : MonoBehaviour
 
     private void OnEnable()
     {
-        if (health != null) health.onDeath.AddListener(OnKilled);
+        if (health != null)
+        {
+            health.onDeath.AddListener(OnKilled);
+            health.onDamaged.AddListener(OnDamaged);
+        }
     }
 
     private void OnDisable()
     {
-        if (health != null) health.onDeath.RemoveListener(OnKilled);
+        if (health != null)
+        {
+            health.onDeath.RemoveListener(OnKilled);
+            health.onDamaged.RemoveListener(OnDamaged);
+        }
     }
 
     private bool ResolvePlayer()
@@ -86,13 +97,29 @@ public class KamikazeEnemy : MonoBehaviour
         }
         return true;
     }
+    private void PlaySound(AudioClip clip, Vector3 pos, float volume, float pitch = 1f)
+    {
+        if (clip == null) return;
+
+        var go = new GameObject("KamikazeSound");
+        go.transform.position = pos;
+        var src = go.AddComponent<AudioSource>();
+        src.clip = clip;
+        src.spatialBlend = spatialBlend;
+        src.rolloffMode = AudioRolloffMode.Linear;
+        src.minDistance = soundMinDistance;
+        src.maxDistance = soundMaxDistance;
+        src.pitch = pitch;
+        src.volume = volume;
+        src.Play();
+        Destroy(go, clip.length / Mathf.Max(0.1f, pitch) + 0.2f);
+    }
 
     private void Update()
     {
         if (state == State.Dead) return;
         if (!ResolvePlayer()) return;
 
-        // ровер погиб: враг успокаивается
         if (roverHealth != null && roverHealth.IsDead)
         {
             if (state != State.Idle) GoIdle();
@@ -118,7 +145,6 @@ public class KamikazeEnemy : MonoBehaviour
         }
     }
 
-    
     private void UpdateSight(float dist)
     {
         if (Time.time < nextSightCheck) return;
@@ -134,7 +160,6 @@ public class KamikazeEnemy : MonoBehaviour
         canSee = !Physics.Linecast(eye, target, mask, QueryTriggerInteraction.Ignore);
     }
 
-    
     private IEnumerator AlertRoutine()
     {
         state = State.Alert;
@@ -144,7 +169,7 @@ public class KamikazeEnemy : MonoBehaviour
             agent.isStopped = true;
         }
 
-        if (alertClip != null) AudioSource.PlayClipAtPoint(alertClip, transform.position, 1f);
+        PlaySound(alertClip, transform.position, 1f);
 
         float t = 0f;
         while (t < alertTime)
@@ -154,7 +179,6 @@ public class KamikazeEnemy : MonoBehaviour
 
             FacePlayer(alertTurnSpeed);
 
-            
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * Mathf.Lerp(15f, 45f, k));
             transform.localScale = baseScale * (1f + alertPulseScale * pulse * k);
             yield return null;
@@ -162,7 +186,6 @@ public class KamikazeEnemy : MonoBehaviour
 
         transform.localScale = baseScale;
 
-        
         agent.speed = chargeSpeed;
         agent.acceleration = chargeAcceleration;
         agent.angularSpeed = chargeAngularSpeed;
@@ -174,12 +197,10 @@ public class KamikazeEnemy : MonoBehaviour
         state = State.Charge;
     }
 
-    
     private void UpdateCharge(float dist)
     {
         if (!agent.isOnNavMesh) return;
 
-        
         if (dist > loseRange) { GoIdle(); return; }
 
         if (requireLineOfSight && !canSee)
@@ -191,7 +212,6 @@ public class KamikazeEnemy : MonoBehaviour
 
         agent.SetDestination(player.position);
 
-        
         float sqr = playerCol != null
             ? playerCol.bounds.SqrDistance(transform.position)
             : dist * dist;
@@ -226,7 +246,30 @@ public class KamikazeEnemy : MonoBehaviour
             transform.rotation, Quaternion.LookRotation(dir), speed * Time.deltaTime);
     }
 
-    
+    private void OnDamaged(float currentHealth)
+    {
+        if (state == State.Dead || currentHealth <= 0f) return;
+
+        Vector3 center = transform.position + Vector3.up * eyeHeight;
+
+        if (hitClips != null && hitClips.Length > 0)
+        {
+            var clip = hitClips[Random.Range(0, hitClips.Length)];
+            PlaySound(clip, center, hitSoundVolume, Random.Range(hitPitchRange.x, hitPitchRange.y));
+        }
+
+        if (hitSparksPrefab != null)
+        {
+            Camera cam = Camera.main;
+            Vector3 normal = cam != null ? (cam.transform.position - center).normalized : Vector3.up;
+
+            var fx = Instantiate(hitSparksPrefab, center + normal * hitSparkOffset, Quaternion.LookRotation(normal));
+            fx.transform.localScale *= hitSparkScale;
+            fx.Play();
+            Destroy(fx.gameObject, 3f);
+        }
+    }
+
     private void OnKilled()
     {
         Explode(explodeDamagesOnDeath);
@@ -247,7 +290,8 @@ public class KamikazeEnemy : MonoBehaviour
             fx.Play();
             Destroy(fx.gameObject, 4f);
         }
-        if (explosionClip != null) AudioSource.PlayClipAtPoint(explosionClip, center, 1f);
+
+        PlaySound(explosionClip, center, explosionVolume);
 
         if (dealDamage)
         {

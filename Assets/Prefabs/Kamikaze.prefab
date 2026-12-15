@@ -315,14 +315,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectRange: 40
   loseRange: 60
+  requireLineOfSight: 1
   sightObstacles:
     serializedVersion: 2
     m_Bits: 0
+  eyeHeight: 1.5
+  loseSightTime: 2
+  alertTime: 0.5
+  alertPulseScale: 0.25
+  alertTurnSpeed: 15
   alertClip: {fileID: 8300000, guid: 5d1353215c806ba46a70ede7d6c399ee, type: 3}
+  chargeSpeed: 60
+  chargeAcceleration: 300
+  chargeAngularSpeed: 900
+  touchDistance: 1.5
   explosionRadius: 12
   explosionDamage: 3
-  explosionFx: {fileID: 0}
-  explosionClip: {fileID: 8300000, guid: 647b9286aa2e847499e952b55818a6aa, type: 3}
+  knockback: 20
+  explodeDamagesOnDeath: 0
+  explosionFx: {fileID: 2462948078583118056, guid: 730ca526dd59a704c9485c7d1b3c0809, type: 3}
+  explosionFxScale: 4
+  explosionClip: {fileID: 8300000, guid: 5eed0a672d54cf34180c665250ed1ba0, type: 3}
+  explosionVolume: 1
+  shakeAmplitude: 1.2
+  shakeRange: 60
+  spatialBlend: 0.4
+  soundMinDistance: 30
+  soundMaxDistance: 300
+  hitClips:
+  - {fileID: 8300000, guid: f389ff6a31a4d1a4ea569d70ca29261b, type: 3}
+  - {fileID: 8300000, guid: fe53a42ddb3a9d94bb2668d6828cf9f7, type: 3}
+  - {fileID: 8300000, guid: 4b9fcbec8f02b17449c3d17270392321, type: 3}
+  hitPitchRange: {x: 0.9, y: 1.1}
+  hitSoundVolume: 1
+  hitSparksPrefab: {fileID: 8193441106507369440, guid: 2b6213a53ea2f114694131110d580959, type: 3}
+  hitSparkScale: 2
+  hitSparkOffset: 1
 --- !u!54 &1809412588085040168
 Rigidbody:
   m_ObjectHideFlags: 0

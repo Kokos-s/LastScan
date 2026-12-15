@@ -12730,27 +12730,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.67296
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 0.67296
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 0.67296
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -415.9999
+      value: -476
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 74
+      value: 37
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -582.0001
+      value: -376
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 44e446e2fcdb10a4fb5318245ff8bb33, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14938,6 +14938,10 @@ PrefabInstance:
       propertyPath: minimapCamera
       value: 
       objectReference: {fileID: 923002787}
+    - target: {fileID: 7741054908173046266, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b81c7cd5a636c714ba61c64d32ced377, type: 2}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp (2)
@@ -15258,6 +15262,10 @@ PrefabInstance:
       propertyPath: minimapCamera
       value: 
       objectReference: {fileID: 923002787}
+    - target: {fileID: 7741054908173046266, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b81c7cd5a636c714ba61c64d32ced377, type: 2}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp (1)
@@ -16074,6 +16082,10 @@ PrefabInstance:
       propertyPath: minimapCamera
       value: 
       objectReference: {fileID: 923002787}
+    - target: {fileID: 7741054908173046266, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b81c7cd5a636c714ba61c64d32ced377, type: 2}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp (3)
@@ -17426,7 +17438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae052733e85715e49b778812b75d2814, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 960.0001
+      value: 1124
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae052733e85715e49b778812b75d2814, type: 3}
       propertyPath: m_LocalRotation.w
@@ -32976,6 +32988,10 @@ PrefabInstance:
       propertyPath: minimapCamera
       value: 
       objectReference: {fileID: 923002787}
+    - target: {fileID: 7741054908173046266, guid: b04d8427797758e41896b5652f46bca0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b81c7cd5a636c714ba61c64d32ced377, type: 2}
     - target: {fileID: 8101197399472304175, guid: b04d8427797758e41896b5652f46bca0, type: 3}
       propertyPath: m_Name
       value: ShieldPowerUp
@@ -33160,6 +33176,10 @@ PrefabInstance:
       propertyPath: collectSound
       value: 
       objectReference: {fileID: 8300000, guid: 15dfdde2513d5e74e9c5a29e3ebf45c2, type: 3}
+    - target: {fileID: 8578320542415406311, guid: d2ee479bb7398b84482bf08340837221, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cefbb9cc0d332f64caad51fbe609b6d0, type: 2}
     m_RemovedComponents:
     - {fileID: 278800941988458104, guid: d2ee479bb7398b84482bf08340837221, type: 3}
     m_RemovedGameObjects: []

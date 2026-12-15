@@ -195,6 +195,12 @@ MonoBehaviour:
   explosionClip: {fileID: 0}
   shakeAmplitude: 1.2
   shakeRange: 60
+  hitClips: []
+  hitPitchRange: {x: 0.9, y: 1.1}
+  hitSoundVolume: 1
+  hitSparksPrefab: {fileID: 8193441106507369440, guid: 2b6213a53ea2f114694131110d580959, type: 3}
+  hitSparkScale: 2
+  hitSparkOffset: 1
 --- !u!54 &4374925899829584413
 Rigidbody:
   m_ObjectHideFlags: 0

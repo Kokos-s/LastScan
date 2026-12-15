@@ -11,12 +11,10 @@ public class RockProjectile : MonoBehaviour
     [SerializeField] private float playerThrowDamage = 3f;   
     private float ignoreOwnerTime = 0.5f;
     private bool bossCanTake = true;      
-        
     private float breakDelay = 0.05f;
     [SerializeField] private ParticleSystem breakFx;
     private float breakFxScale = 4f;
     private float maxFlightTime = 8f;
-
     private Rigidbody rb;
     private Collider[] cols;
     private bool armed;
@@ -24,9 +22,7 @@ public class RockProjectile : MonoBehaviour
     private bool thrownByPlayer;
     private bool consumed;
     private float launchTime;
-
     private readonly List<Collider> attachedCols = new List<Collider>();
-
     public bool IsAvailableToPlayer => !held && !armed && !consumed && !rb.isKinematic;
     public bool IsAvailable => IsAvailableToPlayer && bossCanTake;
     public bool IsThrown => armed && !consumed;
